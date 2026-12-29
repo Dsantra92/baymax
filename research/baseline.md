@@ -11,16 +11,11 @@ This is a product hypothesis for an individual GitHub reviewer. The evidence bel
 
 Endorsing a decision grants no GitHub approval. Merging a PR does not settle a disputed decision. Keep a personal opinion separate from the decision owner's recorded outcome.
 
-## Existing tools cover parts of the workflow
+## A decision can outlive the review that raised it
 
-| Source | Observed behavior | What to test in Baymax |
-| --- | --- | --- |
-| [Graphite PR inbox](https://graphite.com/docs/use-pr-inbox) | Sections organize PRs by review state across selected repositories. | Add a Decisions view beside PRs. Keep one count per distinct PR even if it touches several decisions. |
-| [Greptile custom standards](https://www.greptile.com/docs/code-review/custom-standards) | Review standards can vary by directory and repository. | Show why a constraint applies and let the reviewer dispute the match. |
-| [GitHub merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) | GitHub checks changes against the target branch and earlier queued changes on supported repositories. | Show queue state separately from personal readiness. Never label a local hold as a repository block. |
-| [Potpie context retrieval](https://docs.potpie.ai/cli/how-to-use) | Review intent retrieves scoped context. Users can record a decision. | Start with prior decisions and return the reviewer's confirmed reasoning to Potpie when they choose to publish it. |
+The [competitor comparison](competitors.md) identifies Aviator as the closest substitute for reviewing decisions alongside code. CodeRabbit already ranks work across repositories. Compadr tracks when a person last checked a decision's code reference.
 
-The comparison leaves an open question: how often does a reviewer repeat the same reasoning across PRs? Measure that frequency before investing in batch actions.
+Start with a narrower question: when a decision changes but no one pushes code, can I find every affected review without rereading unrelated work? Run the [comparison exercise](replay.md) before investing in batch actions.
 
 ## The first prototype should expose exceptions
 
